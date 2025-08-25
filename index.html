@@ -2,185 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>TravelBloom</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      background-color: #f5f5f5;
-    }
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #1e3d59;
-      padding: 10px 20px;
-      color: white;
-    }
-    nav a {
-      color: white;
-      margin: 0 10px;
-      text-decoration: none;
-    }
-    nav .search-group {
-      display: flex;
-      gap: 5px;
-    }
-    .container {
-      padding: 20px;
-    }
-    .home {
-      background-image: url('your-background.jpg');
-      background-size: cover;
-      background-position: center;
-      height: 400px;
-      color: white;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-shadow: 1px 1px 4px black;
-    }
-    .socials img {
-      width: 40px;
-      margin: 10px;
-    }
-    .card {
-      background: white;
-      padding: 15px;
-      margin: 10px 0;
-      border-radius: 8px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-    }
-    .about, .contact {
-      background: white;
-      padding: 20px;
-      border-radius: 8px;
-      margin: 20px 0;
-    }
-    form input, form textarea {
-      width: 100%;
-      padding: 10px;
-      margin: 5px 0;
-    }
-    form button {
-      padding: 10px 15px;
-      background: #1e3d59;
-      color: white;
-      border: none;
-      cursor: pointer;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TravelBloom • Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
 </head>
-<body>
+<body class="home">
+  <header class="nav">
+    <div class="brand"><a href="index.html">TravelBloom</a></div>
 
-  <!-- 🔝 Navbar -->
-  <nav>
-    <div class="logo">🌍 TravelBloom</div>
-    <div class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#about">About Us</a>
-      <a href="#contact">Contact Us</a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+
+    <!-- search UI ONLY on Home page (per rubric) -->
+    <div class="searchbar">
+      <input id="searchInput" type="text" placeholder="Search: beach, temple, country…" />
+      <button id="searchBtn" onclick="searchPlaces()">Search</button>
+      <button id="clearBtn" class="secondary" onclick="clearResults()">Clear</button>
     </div>
-    <div class="search-group">
-      <input type="text" id="searchInput" placeholder="Search...">
-      <button onclick="searchPlaces()">Search</button>
-      <button onclick="clearResults()">Reset</button>
-    </div>
-  </nav>
+  </header>
 
-  <div class="container">
-
-    <!-- 🏠 Home Section -->
-    <section id="home" class="home">
-      <h1>Welcome to TravelBloom</h1>
-      <p>Discover amazing beaches, temples, and countries with just a keyword!</p>
-      <div class="socials">
-        <a href="#"><img src="facebook-icon.png" alt="Facebook"></a>
-        <a href="#"><img src="instagram-icon.png" alt="Instagram"></a>
-        <a href="#"><img src="twitter-icon.png" alt="Twitter"></a>
+  <main class="container">
+    <section class="hero">
+      <h1>Find your next escape 🌍</h1>
+      <p>
+        Punch in a vibe — <b>beach</b>, <b>temple</b>, or <b>country</b> — and we’ll drop curated picks
+        with images & descriptions. Click <b>Search</b> to see the magic.
+      </p>
+      <div class="social">
+        <a href="#" aria-label="Instagram">📸</a>
+        <a href="#" aria-label="Twitter / X">🐦</a>
+        <a href="#" aria-label="YouTube">▶️</a>
       </div>
     </section>
 
-    <!-- 📜 About Us Section -->
-    <section id="about" class="about">
-      <h2>About Us</h2>
-      <p>TravelBloom is a fictional travel recommender built for an IBM front-end project.</p>
-      <h3>Meet the Team</h3>
-      <ul>
-        <li><strong>Abdullah Afzal</strong> — Developer</li>
-        <li><strong>Ayesha</strong> — Designer</li>
-        <li><strong>Ali</strong> — API Specialist</li>
-      </ul>
-    </section>
+    <!-- results land here -->
+    <section id="results" class="grid results"></section>
+  </main>
 
-    <!-- 📞 Contact Us Section -->
-    <section id="contact" class="contact">
-      <h2>Contact Us</h2>
-      <form onsubmit="event.preventDefault(); alert('Form submitted!');">
-        <input type="text" placeholder="Your Name" required>
-        <input type="email" placeholder="Your Email" required>
-        <textarea placeholder="Your message..." rows="5"></textarea>
-        <button type="submit">Submit</button>
-      </form>
-    </section>
-
-    <!-- 🔍 Results Section -->
-    <section id="results"></section>
-
-  </div>
-
-  <!-- 💻 JavaScript -->
-  <script>
-    async function fetchData() {
-      try {
-        const response = await fetch("travel_recommendation_api.json");
-        const data = await response.json();
-        return data;
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      }
-    }
-
-    async function searchPlaces() {
-      const keyword = document.getElementById("searchInput").value.toLowerCase();
-      const resultsContainer = document.getElementById("results");
-      resultsContainer.innerHTML = "";
-
-      const data = await fetchData();
-
-      let filtered = [];
-
-      if (keyword.includes("beach")) {
-        filtered = data.beaches;
-      } else if (keyword.includes("temple")) {
-        filtered = data.temples;
-      } else if (keyword.includes("country")) {
-        filtered = data.countries;
-      }
-
-      if (filtered.length > 0) {
-        filtered.forEach(place => {
-          const card = document.createElement("div");
-          card.classList.add("card");
-          card.innerHTML = `
-            <h3>${place.name}</h3>
-            <img src="${place.imageUrl}" alt="${place.name}" width="300">
-            <p>${place.description}</p>
-          `;
-          resultsContainer.appendChild(card);
-        });
-      } else {
-        resultsContainer.innerHTML = "<p>No results found. Try 'beach', 'temple', or 'country'.</p>";
-      }
-    }
-
-    function clearResults() {
-      document.getElementById("results").innerHTML = "";
-      document.getElementById("searchInput").value = "";
-    }
-  </script>
-
+  <footer class="footer">
+    <p>© 2025 TravelBloom • Built by Abdullah</p>
+  </footer>
 </body>
 </html>

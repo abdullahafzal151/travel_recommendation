@@ -1,0 +1,40 @@
+{
+  "beaches": [
+    {
+      "name": "Bondi Beach, Australia",
+      "imageUrl": "images/beaches/bondi.png",
+      "description": "Golden sand and consistent surf, minutes from Sydney’s cafés."
+    },
+    {
+      "name": "Copacabana, Brazil",
+      "imageUrl": "images/beaches/copacabana.png",
+      "description": "Iconic 4-km crescent with beach soccer, music, and sunsets."
+    }
+  ],
+  "temples": [
+    {
+      "name": "Angkor Wat, Cambodia",
+      "imageUrl": "images/temples/angkor.png",
+      "description": "Massive Khmer temple complex wrapped in lush jungle."
+    },
+    {
+      "name": "Fushimi Inari Taisha, Japan",
+      "imageUrl": "images/temples/fushimi.png",
+      "description": "Thousands of vermilion torii gates up a sacred mountain."
+    }
+  ],
+  "countries": [
+    {
+      "name": "Japan",
+      "imageUrl": "images/countries/japan.png",
+      "description": "Neon cities, quiet shrines, bullet trains, and next-level food.",
+      "timeZone": "Asia/Tokyo"
+    },
+    {
+      "name": "Egypt",
+      "imageUrl": "images/countries/egypt.png",
+      "description": "Nile sunsets, pyramids of Giza, bazaars, and ancient history.",
+      "timeZone": "Africa/Cairo"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TravelBloom • Contact Us</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // super simple demo handler
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert("Thanks! We’ll get back to you via email.");
+      e.target.reset();
+    }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="brand"><a href="index.html">TravelBloom</a></div>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a class="active" href="contact.html">Contact Us</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section>
+      <h1>Contact Us</h1>
+      <form class="form" onsubmit="handleSubmit(event)">
+        <label>
+          Name
+          <input type="text" name="name" required />
+        </label>
+
+        <label>
+          Email
+          <input type="email" name="email" required />
+        </label>
+
+        <label>
+          Message
+          <textarea name="message" rows="6" required></textarea>
+        </label>
+
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 TravelBloom</p>
+  </footer>
+</body>
+</html>
